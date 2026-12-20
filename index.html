@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealock — сделки без риска для фрилансеров</title>
+<style>
+  @font-face {
+    font-family: 'Monomakh';
+    src: url('assets/monomakh-cyrillic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Monomakh';
+    src: url('assets/monomakh-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --ink: #2B2320;
+    --wine: #7A2E3A;
+    --gold: #C9A227;
+    --cream: #FDF6EB;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Monomakh', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--cream);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo img { display: block; height: 34px; width: auto; }
+  nav {
+    display: flex;
+    gap: 36px;
+    flex: 1;
+    justify-content: center;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  nav a:hover { border-color: var(--gold); }
+  .btn {
+    display: inline-block;
+    font-family: 'Monomakh', serif;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(122,46,58,.25); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 56px 0 72px; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--wine);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--ink);
+    opacity: .85;
+    margin-bottom: 32px;
+    max-width: 440px;
+  }
+  .hero img {
+    width: 100%;
+    max-width: 520px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ---------- Benefits ---------- */
+  .benefits { padding: 72px 0; }
+  .kicker {
+    text-align: center;
+    font-size: 14px;
+    color: var(--wine);
+    margin-bottom: 8px;
+  }
+  h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 48px;
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 64px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .benefit { display: flex; gap: 20px; align-items: flex-start; }
+  .benefit img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .benefit h3 {
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--wine);
+    margin-bottom: 6px;
+  }
+  .benefit p { font-size: 15px; opacity: .8; }
+
+  /* ---------- Inside ---------- */
+  .inside { padding: 72px 0 88px; }
+  .inside h2 {
+    color: var(--wine);
+    letter-spacing: .06em;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(43,35,32,.12);
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .card-body { padding: 20px 24px 26px; }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--wine);
+    margin-bottom: 6px;
+  }
+  .card p { font-size: 14px; opacity: .8; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 32px 0;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-inner img { height: 30px; width: auto; filter: brightness(0) invert(1); }
+  .footer-inner p { font-size: 14px; opacity: .75; }
+
+  /* ---------- Calculator ---------- */
+  .calculator { padding: 72px 0; }
+  .calc-box {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .calc-box label { font-size: 15px; display: block; margin-bottom: 10px; }
+  .calc-input-wrap { position: relative; }
+  .calc-input-wrap span {
+    position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; color: var(--wine);
+  }
+  #amount {
+    width: 100%;
+    font-family: 'Monomakh', serif;
+    font-size: 22px;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 16px 44px 16px 18px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  #amount:focus { border-color: var(--gold); }
+  .calc-note { font-size: 13px; opacity: .65; margin-top: 12px; }
+  .calc-result { display: flex; flex-direction: column; gap: 18px; }
+  .calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .calc-row .label { font-size: 15px; opacity: .8; }
+  .calc-row .value { font-size: 20px; white-space: nowrap; }
+  .calc-row.total {
+    border-top: 2px solid var(--cream);
+    padding-top: 18px;
+  }
+  .calc-row.total .label { font-size: 17px; opacity: 1; }
+  .calc-row.total .value { font-size: 28px; color: var(--wine); }
+  .calc-row .value.fee { color: var(--gold); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    nav { display: none; }
+  }
+  @media (max-width: 900px) {
+    .calc-box { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
+  }
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .hero { padding: 32px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="#"><img src="assets/logo.png" alt="Dealock"></a>
+    <nav>
+      <a href="#inside">Как это работает</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#benefits">Выгода</a>
+      <a href="#tariff">Тариф</a>
+    </nav>
+    <a class="btn btn-gold" href="#inside">Начать сделку</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1>Dealock — простой способ для фрилансеров проводить сделки без риска</h1>
+      <p>Заказчик вносит 30 или 100% суммы — деньги заморожены на счёте, пока работа не принята</p>
+      <a class="btn btn-gold" href="#inside">Посмотреть, как работает</a>
+    </div>
+    <img src="assets/hero.png" alt="Сделка под защитой Dealock">
+  </div>
+</section>
+
+<section class="benefits" id="benefits">
+  <div class="container">
+    <p class="kicker">Зачем — привычки?</p>
+    <h2>Чем полезен Dealock</h2>
+    <div class="benefits-grid">
+      <div class="benefit">
+        <img src="assets/icon_shield.svg" alt="">
+        <div>
+          <h3>Деньги под защитой</h3>
+          <p>Средства заморожены на защищённом счёте до приёмки работы</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <img src="assets/icon_percent.svg" alt="">
+        <div>
+          <h3>Комиссия ниже бирж</h3>
+          <p>Только 2,5% против 10–20% на фриланс-биржах</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <img src="assets/icon_bolt.svg" alt="">
+        <div>
+          <h3>Споры решаются быстро</h3>
+          <p>Арбитраж рассматривает конфликт до 48 часов, а не неделями</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <img src="assets/icon_sliders.svg" alt="">
+        <div>
+          <h3>Решаете сами</h3>
+          <p>Никаких шаблонов: условия сделки определяете вы сами</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calculator" id="calculator">
+  <div class="container">
+    <p class="kicker">Посчитайте заранее</p>
+    <h2>Калькулятор сделки</h2>
+    <div class="calc-box">
+      <div>
+        <label for="amount">Сумма сделки</label>
+        <div class="calc-input-wrap">
+          <input type="text" id="amount" inputmode="numeric" value="100 000" autocomplete="off">
+          <span>₽</span>
+        </div>
+        <p class="calc-note">Введите сумму — комиссия 2,5% и сумма к получению посчитаются автоматически.</p>
+      </div>
+      <div class="calc-result">
+        <div class="calc-row">
+          <span class="label">Сумма сделки</span>
+          <span class="value" id="out-amount">100 000 ₽</span>
+        </div>
+        <div class="calc-row">
+          <span class="label">Комиссия Dealock (2,5%)</span>
+          <span class="value fee" id="out-fee">2 500 ₽</span>
+        </div>
+        <div class="calc-row total">
+          <span class="label">Фрилансер получит</span>
+          <span class="value" id="out-payout">97 500 ₽</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="container">
+    <p class="kicker">Инструмент</p>
+    <h2>ЧТО ВНУТРИ?</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="assets/escrow.png" alt="Эскроу-счёт">
+        <div class="card-body">
+          <h3>Эскроу-счёт</h3>
+          <p>Деньги заморожены до приёмки работы</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/calculator.png" alt="Калькулятор сделки">
+        <div class="card-body">
+          <h3>Калькулятор сделки</h3>
+          <p>Комиссия и сумма к получению — заранее</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/scenario.png" alt="Сценарий сделки">
+        <div class="card-body">
+          <h3>Сценарий сделки</h3>
+          <p>Пошаговый чек-лист для обеих сторон</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/statuses.png" alt="Статусы сделки">
+        <div class="card-body">
+          <h3>Статусы сделки</h3>
+          <p>Каждый шаг виден фрилансеру и заказчику</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/arbitration.png" alt="Арбитраж">
+        <div class="card-body">
+          <h3>Арбитраж</h3>
+          <p>Нейтральное решение споров сервисом</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/history.png" alt="История сделок">
+        <div class="card-body">
+          <h3>История сделок</h3>
+          <p>Все сделки и документы в одном месте</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="tariff">
+  <div class="container footer-inner">
+    <img src="assets/logo.png" alt="Dealock">
+    <p>Комиссия сервиса — 2,5%. © 2026 Dealock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var input = document.getElementById('amount');
+  var outAmount = document.getElementById('out-amount');
+  var outFee = document.getElementById('out-fee');
+  var outPayout = document.getElementById('out-payout');
+  var RATE = 0.025;
+
+  function parse(str) {
+    var digits = str.replace(/[^\d]/g, '').slice(0, 10);
+    return digits ? parseInt(digits, 10) : 0;
+  }
+  function fmt(n) {
+    return n.toLocaleString('ru-RU') + ' ₽';
+  }
+  function update() {
+    var sum = parse(input.value);
+    var fee = Math.round(sum * RATE);
+    outAmount.textContent = fmt(sum);
+    outFee.textContent = fmt(fee);
+    outPayout.textContent = fmt(sum - fee);
+    input.value = sum ? sum.toLocaleString('ru-RU') : '';
+  }
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
+
+</body>
+</html>
